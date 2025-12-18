@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <form action="/add" method="POST">
+                <h2>Dodaj przepis</h2>
+                
+                <label for="name">Nazwa przepisu:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="ingredients">Składniki (każdy w nowej linii, minimum 3):</label>
+                <textarea id="ingredients" name="ingredients" rows="6" required></textarea>
+                
+                <label for="instructions">Instrukcje przygotowania:</label>
+                <textarea id="instructions" name="instructions" rows="8" required></textarea>
+                
+                <label for="prepTime">Czas przygotowania (minuty):</label>
+                <input type="number" id="prepTime" name="prepTime" min="1" required>
+                
+                <label for="category">Kuchnia:</label>
+                <select id="category" name="category" required>
+                    <option value="polska">Polska</option>
+                    <option value="wloska">Włoska</option>
+                    <option value="azjatycka">Azjatycka</option>
+                    <option value="meksykanska">Meksykańska</option>
+                    <option value="amerykanska">Amerykańska</option>
+                </select>
+                
+                <label for="difficulty">Poziom trudności:</label>
+                <select id="difficulty" name="difficulty" required>
+                    <option value="latwy">Łatwy</option>
+                    <option value="sredni">Średni</option>
+                    <option value="trudny">Trudny</option>
+                </select>
+                
+                <button type="submit">Dodaj przepis</button>
+            </form>
+        </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Instrukcja uruchomienia bazy danych MongoDB za pomocą Dockera
+
+## Uruchomienie MongoDB w kontenerze Docker
+
+Aby uruchomić bazę danych MongoDB, wykonaj poniższą komendę w terminalu:
+
+```bash
+docker run -d --name recipe_manager -p 27017:27017 mongo:6.0
+```
+
+### Wyjaśnienie parametrów:
+- `-d` - uruchamia kontener w tle (detached mode)
+- `--name recipe_manager` - nazwa kontenera
+- `-p 27017:27017` - mapowanie portu 27017 z kontenera na port 27017 hosta
+- `mongo:6.0` - obraz MongoDB w wersji 6.0
+
+### Port i połączenie:
+- **Port:** 27017
+- **Host:** localhost
+- **Connection string:** `mongodb://localhost:27017`
+- **Nazwa bazy danych:** recipe_manager (tworzona automatycznie przez aplikację)
+
+### Przydatne komendy Docker:
+
+**Zatrzymanie kontenera:**
+```bash
+docker stop recipe_manager
+```
+
+**Uruchomienie ponownie:**
+```bash
+docker start recipe_manager
+```
+
+**Usunięcie kontenera:**
+```bash
+docker rm recipe_manager
+```

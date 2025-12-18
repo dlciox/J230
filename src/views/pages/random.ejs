@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <% if (recipe) { %>
+                <h3><%= recipe.name %></h3>
+                <p><strong>Kuchnia:</strong> <%= recipe.category %></p>
+                <p><strong>Czas przygotowania:</strong> <%= recipe.prepTime %> minut</p>
+                <p><strong>Poziom trudności:</strong> <%= recipe.difficulty %></p>
+                
+                <h4>Składniki:</h4>
+                <pre><%= recipe.ingredients %></pre>
+                
+                <h4>Instrukcje:</h4>
+                <pre><%= recipe.instructions %></pre>
+                
+                <a href="/edit/<%= recipe._id %>">Edytuj</a>
+                <a href="/delete/<%= recipe._id %>">Usuń</a>
+                <br><br>
+                <a href="/random">Losuj inny przepis</a>
+            <% } else { %>
+                <p>Brak przepisów w bazie danych</p>
+            <% } %>
+        </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

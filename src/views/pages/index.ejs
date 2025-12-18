@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <form method="GET" action="/">
+                <select name="category" id="category">
+                    <option value="all" <%= selectedCategory === 'all' ? 'selected' : '' %>>Wszystkie kuchnie</option>
+                    <option value="polska" <%= selectedCategory === 'polska' ? 'selected' : '' %>>Polska</option>
+                    <option value="wloska" <%= selectedCategory === 'wloska' ? 'selected' : '' %>>Włoska</option>
+                    <option value="azjatycka" <%= selectedCategory === 'azjatycka' ? 'selected' : '' %>>Azjatycka</option>
+                    <option value="meksykanska" <%= selectedCategory === 'meksykanska' ? 'selected' : '' %>>Meksykańska</option>
+                    <option value="amerykanska" <%= selectedCategory === 'amerykanska' ? 'selected' : '' %>>Amerykańska</option>
+                </select>
+                <button type="submit">Filtruj</button>
+            </form>
+            
+            <% if (recipes.length === 0) { %>
+                <p>Brak przepisów</p>
+            <% } else { %>
+                <ul>
+                    <% recipes.forEach(recipe => { %>
+                        <li>
+                            <h4>Nazwa: <%= recipe.name %></h4>
+                            <p>Kuchnia: <%= recipe.category %></p>
+                            <p>Czas: <%= recipe.prepTime %> min</p>
+                            <p>Trudność: <%= recipe.difficulty %></p>
+                            <a href="/recipes/<%= recipe._id %>">Wyświetl</a>
+                            <a href="/edit/<%= recipe._id %>">Edytuj</a>
+                            <a href="/delete/<%= recipe._id %>">Usuń</a>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

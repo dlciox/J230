@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+        <main>
+            <form action="/edit/<%= recipe._id %>" method="POST">
+                <h2>Edytuj przepis</h2>
+                
+                <label for="name">Nazwa przepisu:</label>
+                <input type="text" id="name" name="name" value="<%= recipe.name %>" required>
+                
+                <label for="ingredients">Składniki (każdy w nowej linii, minimum 3):</label>
+                <textarea id="ingredients" name="ingredients" rows="6" required><%= recipe.ingredients %></textarea>
+                
+                <label for="instructions">Instrukcje przygotowania:</label>
+                <textarea id="instructions" name="instructions" rows="8" required><%= recipe.instructions %></textarea>
+                
+                <label for="prepTime">Czas przygotowania (minuty):</label>
+                <input type="number" id="prepTime" name="prepTime" value="<%= recipe.prepTime %>" min="1" required>
+                
+                <label for="category">Kuchnia:</label>
+                <select id="category" name="category" required>
+                    <option value="polska" <%= recipe.category === 'polska' ? 'selected' : '' %>>Polska</option>
+                    <option value="wloska" <%= recipe.category === 'wloska' ? 'selected' : '' %>>Włoska</option>
+                    <option value="azjatycka" <%= recipe.category === 'azjatycka' ? 'selected' : '' %>>Azjatycka</option>
+                    <option value="meksykanska" <%= recipe.category === 'meksykanska' ? 'selected' : '' %>>Meksykańska</option>
+                    <option value="amerykanska" <%= recipe.category === 'amerykanska' ? 'selected' : '' %>>Amerykańska</option>
+                </select>
+                
+                <label for="difficulty">Poziom trudności:</label>
+                <select id="difficulty" name="difficulty" required>
+                    <option value="latwy" <%= recipe.difficulty === 'latwy' ? 'selected' : '' %>>Łatwy</option>
+                    <option value="sredni" <%= recipe.difficulty === 'sredni' ? 'selected' : '' %>>Średni</option>
+                    <option value="trudny" <%= recipe.difficulty === 'trudny' ? 'selected' : '' %>>Trudny</option>
+                </select>
+                
+                <button type="submit">Zapisz zmiany</button>
+            </form>
+        </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>
